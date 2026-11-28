@@ -1,3 +1,3 @@
 # License status
 
-This is a private research review copy. The external references and archives remain under their respective terms. A release license has not been assigned.
+Copyright 2026 DannyExperiments. All rights reserved. No reuse license has been granted for this edition. External references retain their respective terms.

@@ -15,6 +15,7 @@ Every tracked file except the checksum ledger itself is listed below. The ledger
 - `CONTRIBUTING.md`
 - `LICENSE_STATUS.md`
 - `MANIFEST.md`
+- `PROOF.md`
 - `PROVENANCE.md`
 - `README.md`
 - `REPRODUCIBILITY.md`
@@ -102,3 +103,4 @@ Every tracked file except the checksum ledger itself is listed below. The ledger
 - `visualization/render_spacetime.py`
 - `visualization/seeds.png`
 - `visualization/spacetime.gif`
+- `visualization/version-doi.svg`

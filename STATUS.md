@@ -1,4 +1,4 @@
-# Private review status
+# Result and review status
 
 Internally reviewed computational theorem. For fixed north heading, the earliest update counts at paint budgets 9, 10 and 11 are 79, 35 and 8, with one minimizing seed for each budget. Budgets seven and eight are open.
 

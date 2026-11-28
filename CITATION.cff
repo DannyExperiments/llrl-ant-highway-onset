@@ -1,6 +1,9 @@
 cff-version: 1.2.0
-message: "For this private review version, cite the repository commit you examined."
+message: "Please cite this version using its Zenodo DOI."
 type: software
+version: 1.0.0
+date-released: 2026-11-28
+doi: "10.5281/zenodo.24627892"
 title: "Three exact onset minima for the LLRL ant"
 authors:
   - name: "DannyExperiments"

@@ -1,5 +1,3 @@
-# Private review edition
+# Version 1.0.0
 
-This edition contains the manuscript, machine-checkable evidence, worked visual guide, bibliography and exact replay instructions. The review version is identified by its Git commit. No public release or DOI has been issued.
-
-For a future deposit the six standalone items are the compiled paper, its matching LaTeX source, bibliography, CITATION.cff, SHA256SUMS.txt and a versioned complete source/evidence archive. The visual guides are included in the archive.
+[Full proof](../PROOF.md) · [Version DOI](https://doi.org/10.5281/zenodo.24627892). The six deposit files are the PDF, LaTeX source, bibliography, citation, checksums and complete evidence archive. The archive includes both the proof and the illustrated guide. Internally reviewed, not peer reviewed.
