@@ -1,0 +1,19 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 scripts/check_witnesses.py
+      - run: bash scripts/check_recorded.sh
+      - run: python3 scripts/privacy_check.py
+      - run: test -s paper/manuscript.pdf && test -s visualization/highway.gif
+  small-exact-search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: bash scripts/replay.sh small

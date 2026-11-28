@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: Cite this repository and the literature identified in the manuscript.
+title: Three exact onset minima for the LLRL ant
+authors:
+  - name: DannyExperiments
+type: software

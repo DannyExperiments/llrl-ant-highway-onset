@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Three exact onset minima for the LLRL ant}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the four-colour LLRL ant on the infinite square lattice, the least onset of the blank-start period-384 highway is 79, 35, and 8 updates with at most 9, 10, and 11 initially nonzero cells, respectively. Each minimum has one fixed-frame representative modulo cells never read. The proof combines an exact infinite translation certificate and independent finite exhaustive enumerations with validated lower bounds.
+\end{abstract}
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Initial nonzero budget & Minimum onset & Minimiser count \\
+\midrule
+9 & 79 & 1 \\
+10 & 35 & 1 \\
+11 & 8 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+Let a board be a finitely supported function on the infinite square lattice with values in Z/4Z. The ant reads its current cell, turns left for 0, 1 and 3 and right for 2, increments the cell, and takes one step. At time zero the ant is at the origin facing north. Coordinates increase east and south. Write W for the 384-symbol primitive word certified on the blank trajectory below. Define g(k) as the least time at which any initial board with support at most k starts reading W forever, up to cyclic phase. Identify boards differing only on never-read sites.
+
+\textbf{Theorem.} g(9)=79, g(10)=35, and g(11)=8. At each budget the minimiser is unique in this fixed frame, modulo never-read cells. The boards are specified in the nine-cell file and the ten- and eleven-cell file.
+
+\section{Exact infinite-tail model and certificate}
+
+A phase of W determines the one-period sequence of relative read sites p\_i and its displacement D. The heading returns to its initial value and both coordinates of D have magnitude four. Group the p\_i by their orbits under integer multiples of D. Fix an orbit representative p and write each of its sites as p+jD. If the one-period visits have offsets j in a finite nonempty set B, then p+mD is read exactly when m is at least min B. For that site the block for j occurs in period m-j; retain j\(\leq\)m and read blocks in decreasing j with their original time order inside each block. Its initial colour must be the first symbol of this list, and all subsequent symbols must increment modulo four. For m\(\geq\)max B the list is independent of m. Thus finitely many tests give the exact initial colours in the entire future read set, including its required zero rays. Off that set all colours are free. This constructs the 384 symbolic terminal boards.
+
+The blank trajectory reaches W at update 256241. All 384 rotations of W are distinct. The first period at the claimed time has the stated colours and repeats the pose modulo D. Comparing the board before that period to the translated-back board afterwards, all discrepancies lie outside the future sweep, which is the union of nonnegative translates of the one-period read sites. The same test certifies each of the three supplied seeds at its stated time, all at phase 263. To see the comparison suffices, the translated initial board agrees on the full next-period sweep, so the same 384 updates execute and preserve the one-period agreement down the translated rays. Inductively the same word continues for every period. The preceding colour is different from the required predecessor symbol, so no earlier time can start this periodic tail. This gives the upper bounds and the exact blank control. Independent certificate program
+
+\section{Forward enumeration for g(10) and g(11)}
+
+Fix an onset ceiling T and a paint budget k. Explore each possible prefix turn, retaining a bit mask for every visited cell's initial colour. Once a turn path is fixed, visit counts tell exactly which original colours yield the prescribed turn. Intersect the old mask with this set at each visit. Empty masks or more than k masks excluding zero make a prefix impossible. The product of masks is exact because the prefix fixes every read site, and tests at one site affect only that site's initial colour. Once the choice has exhausted the allowance and fixed every relevant nonzero colour, the remaining path is deterministic.
+
+At T, compare against all phase completions. The implementation takes five extra exact turns as a filter and tests each surviving phase at T+5 against its complete sweep, including zeros. A board first entering at or before T must survive: it remains on a phase at T+5. Expanding all compatible initial colour masks at each surviving leaf yields the supplied single board at each budget. Its independent exact onset is T, so no earlier board survives. This direction uses first-read masks and a separately built phase table. Forward code · Leaf comparison
+
+\section{Reverse enumeration}
+
+For each of the 384 phases, start with its exact required future colours, with other sites unconstrained. At a pose (p,d) the previous read site is q=p-e(d), where e(d) is the unit displacement in heading d. For each of the two possible turns the predecessor heading is fixed; rotate the mask at q backwards by one modulo four and intersect it with the colours allowing that turn. Keep each nonempty mask. Every step preserves an exact product of independent site masks. At the first reverse update, a predecessor using the preceding cyclic symbol can be removed when it already gives one more update of the tail; it would be counted at its earlier onset. The simpler small-row checker may keep such predecessors. Both treatments retain every earliest certificate.
+
+Enumerate depths zero through T. Recenter and rotate each compatible initial pose to origin/north. Expand domains at stopping depths that can afford all mandatory nonzeros. Never-read sites can be set to zero. There is no global coordinate cutoff: the finite predecessor paths stay within the appropriate depth neighbourhood, and the infinite terminal conditions are all represented by the ray description. The 79-step path alternates horizontal and vertical moves, so each coordinate stays within 40 of its endpoint. The radius-42 fixed array of the second nine-cell implementation contains that path and every terminal required nonzero. Farther terminal zeros cannot be changed along such a path.
+
+A safe elementary pruning bound counts all masks excluding zero. For a mask with least allowed colour c, at least c reverse visits are needed to admit zero, as each visit decrements the current colour by one. Spend an overestimate of available visits in each coordinate parity class on the least expensive such jobs first. This bounds how many requirements can be erased; it may ignore geometric constraints and thus can only prune when even that relaxation exceeds the budget. Small-budget reverse code
+
+\section{Rectangle lower bounds for g(9)}
+
+Each initially painted site has cost lambda and each ant update has cost one. Tile the plane by disjoint 3 by 4 rectangles, allowing rotated tiles. Within one rectangle the exact interior dynamics hold. From outside permit any geometrically admissible entry at zero cost. This relaxation includes the projection of every real ant trajectory. Multi-source shortest paths from all concrete boards, with initial cost lambda times support, give four lower bound tables: end outside or inside, with start required outside or allowed anywhere. The final outside scores are C and A, and the inside scores are E and F, respectively. For a mask state take the minimum over all compatible boards. Replacing any nonsingleton mask by a wildcard enlarges that minimum's domain.
+
+For a tiling, sum C at every tile except the tile P containing the final ant, where E replaces C. If the initial ant was inside any tile, only that one tile needs the start-anywhere discount. Subtract the maximum of all eligible outside discounts C-A and the endpoint discount E(P)-F(P). Paint and updates partition additively; the resulting sum is a lower bound for every legal predecessor prefix. If it exceeds the remaining depth plus lambda times k, the branch cannot yield a representative. Maximising over several tilings stays valid because each individual inequality is admissible. Adaptively choosing tilings, including stripe-dependent offsets, therefore affects speed only.
+
+The generator builds the table for every concrete and wildcard board. The first validator tests finite Bellman and wildcard inequalities. The independently written second validator checks the same bound through deterministic local excursions from all concrete boards and legal interior poses. Every path projects to an initial condition followed by such excursions. For byte scores, inequalities with an update cost above 255 hold automatically. Checking that each wildcard value is at most each of its four immediate refinements proves admissibility by induction. Thus validation certifies sound lower bounds even without trusting the generator to attain the best abstract bounds. Generator · First validator · Independent validator
+
+The two reverse implementations cover the 384 phases independently. The first uses lambda 4 and 5, with fixed and adaptive partitions. The second uses the separately validated lambda-4 table and independent phase construction, predecessor implementation and shard audit. The recorded totals are 13,170,078,751 and 11,188,968,474 nodes. Both produce the single nine-cell witness, at reverse depth 79. The small-row forward and reverse outputs each recover only the recorded 10- and 11-cell board. Combined with the exact witness certificates, these finite exclusions give the stated global minima and uniqueness. Replay commands
+
+\section{Worked trace}
+
+The eleven-cell seed has a blank origin. At update 0 it reads 0, paints the origin 1, turns left and steps west to (-1,0). That site is blank. At update 1 it reads 0, paints that site 1, turns south and reaches (-1,1). The offline explorer performs these updates and highlights the switch to the certified periodic tail after eight completed updates. The elementary constraint is visible even in this two-step prefix: each left turn allows three initial colours on a first visit, while the actual read trajectory distinguishes those colours. The exhaustive search proof depends on preserving that distinction in the masks.
+
+\section{Scope and credit}
+Gajardo, Lutfalla and Rao documented the highway.
+Lutfalla's archived GL\_Ant preset already contains phases from which the ten-cell and eleven-cell witnesses can be reconstructed. After 554 and 585 preset updates, respectively, crop to the future read set in the north-facing frame. Delete four cells in the first case, with triples \((0,1,3),(0,2,3),(1,1,2),(1,2,3)\), and delete \((0,0,2)\) in the second. The novelty claim is the global exclusion of earlier starts and the complete classification of minimisers, subject to bounded public-priority checks. The RRLR mirror census studied phase crops and one-cell knockouts. The full V3R1T4S benchmark still lacks the seven- and eight-cell rows. An earlier draft gives the exact six-cell onset of 139. These results are computational and internal technical reviews; there is no proof-assistant certification.
+
+\begin{thebibliography}{9}
+\bibitem{glr} A. Gajardo, V. Lutfalla, and M. Rao, \emph{Ants on the highway}.
+\href{https://doi.org/10.1007/s11047-025-10018-9}{Natural Computing (2025)}.
+\bibitem{sim} V. Lutfalla, \emph{GL\_Ant}. \href{https://zenodo.org/records/15034623}{Zenodo, March 2025}.
+\bibitem{rrlr} TimClicks, \href{https://timclicks.github.io/turmite-autoresearch/2026/10/21/a-highway-needs-almost-nothing/}{\emph{A highway needs almost nothing from the past}}, October 2026.
+\bibitem{five} V3R1T4S, \href{https://github.com/elder-plinius/V3R1T4S/pull/709}{draft PR 709, initial exact rows and onset-zero threshold}.
+\bibitem{six} V3R1T4S, \href{https://github.com/elder-plinius/V3R1T4S/pull/924}{draft PR 924, exact six-cell result}.
+\end{thebibliography}
+\end{document}

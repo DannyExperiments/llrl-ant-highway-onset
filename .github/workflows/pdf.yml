@@ -1,0 +1,24 @@
+name: Build manuscript
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  latex:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Remove the checked-in PDF from the build workspace
+        run: rm paper/manuscript.pdf
+      - name: Compile LaTeX source
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b
+        with:
+          root_file: manuscript.tex
+          working_directory: paper
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check output
+        run: |
+          test -s paper/manuscript.pdf
+          if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined' paper/manuscript.log; then exit 1; fi

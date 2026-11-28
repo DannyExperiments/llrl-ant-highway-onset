@@ -1,0 +1,13 @@
+witness 9 (79, 263, (0, -1), 3)
+blank (256241, 0, (-47, 48), 3) blank through 79 rejected
+completed 0 41 nodes 836559216 matches 0
+completed 42 42 nodes 735440654 matches 0
+completed 43 43 nodes 1879672158 matches 0
+completed 44 261 nodes 2310392632 matches 0
+completed 262 262 nodes 1640194153 matches 0
+completed 263 263 nodes 3781918331 matches 1
+completed 264 383 nodes 4791330 matches 0
+completed phase count 384 out of 384, total nodes 11188968474
+nine complete known-positive and earlier-time negative control 35
+nine-stripe complete known-positive and earlier-time negative control 35
+unique minimizer seed 9 79 263 9 (-4,1,2) (-3,0,2) (-3,1,1) (-2,-1,2) (-2,0,1) (-1,-2,1) (0,-2,1) (2,-1,1) (2,0,1)

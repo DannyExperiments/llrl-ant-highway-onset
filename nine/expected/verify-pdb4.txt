@@ -1,0 +1,1 @@
+verified lambda 4 wildcard_states 227363409 concrete_states 16777216 poses 402653184 updates 1336160595 maximum_score 43

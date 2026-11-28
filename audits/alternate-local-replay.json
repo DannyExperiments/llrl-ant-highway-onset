@@ -1,0 +1,23 @@
+{
+  "search": "alternate",
+  "phases": 384,
+  "nodes": 11255826426,
+  "archived_nodes": 11188968474,
+  "root_only": 340,
+  "hits": [
+    "seed 9 79 263 9 (-4,1,2) (-3,0,2) (-3,1,1) (-2,-1,2) (-2,0,1) (-1,-2,1) (0,-2,1) (2,-1,1) (2,0,1)"
+  ],
+  "files": {
+    "nine79-0-41.log": "bdf7319f673f35ea98f79cff3888a523f0d8f8647cdd1bde7466a4269a4adf3a",
+    "nine79-262-262.log": "0ca7a1dac242c1a476a2b62d23365cf52bcf543d9278dde433fd8b6b8558375a",
+    "nine79-263-263.log": "8fb7d2aa5a4a56ba0687a0e4028223811644871ddedf50b62ebbd2a50ecc7dec",
+    "nine79-264-383.log": "c8cd2029565b2b43b4a207d0debecc050b8ea84510e77483cb88ccd133e3c840",
+    "nine79-42-42.log": "68c1bea0bb4e2c00c49fb51166ce2242d6e5edcd06b28e9140298b200c1d8cab",
+    "nine79-43-43.log": "e7a790d73bbceca83de7f3c33337ad0b1d1fb76d855f93132cdeb631235021ef",
+    "nine79-44-261.log": "1cd4e072ff4f11b67ee298a9e6ec8a728b6ba63053f002c4bc14119247ec4c5f",
+    "validation-nine.txt": "69606760b77812284c257e6c81b9c09a6b0a5e01bc6cbcdaa98dfbdf4ead2278",
+    "nine-k10-control.log": "03edb5789cc89b60ba35789217919219e191446fd3786f3db6c38ed4ce592735",
+    "nine-stripe-k10-control.log": "8d73eef0d56096beea92acd69bc47c96765076468d1c088d84b68fe9c0449561",
+    "coverage-nine.txt": "60a6c04d9a64f4ae964e9346e10c9a6396398714fc9966489111c15e104fb07c"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "search": "primary",
+  "phases": 384,
+  "nodes": 13176816794,
+  "archived_nodes": 13170078751,
+  "root_only": 340,
+  "hits": [
+    "SEED 9 79 -4,1,2 -3,0,2 -3,1,1 -2,-1,2 -2,0,1 -1,-2,1 0,-2,1 2,-1,1 2,0,1"
+  ],
+  "files": {
+    "a79_043_262.txt": "1ee3b2dbfe3d8fcf7a40b9b294f9e63fbb97361324dd6cbc3bdda459161f8c52",
+    "a79_263_263.txt": "c6d290c01ac3a2d3ff663e86d57f2ef72e38c56a1b43efdb78028562ca71ffbd",
+    "a79_264_383.txt": "b5aa8cb3e48f96cba84ab8e77b28a3156bbe8577a01df32d6258b5508956ef1d",
+    "r79_000_042.txt": "a02c0097fa0260e8f14f60d0c4320dead0c449ae2a1e340424c0b83f0a3dd5f1",
+    "verify-pdb4.txt": "76b007608e1b3105a0de7127ab1f26dbe108e9445410fff971e0292a85ff1e59",
+    "verify-pdb5.txt": "e8faa38f8652a132c89440de7cf1c203cc68b056db11454b61b4c0e1e5e13544",
+    "coverage79.txt": "7cdcc8a88ffedbb134079005d7f0e48ad0fa26311b08f9c1d8d8c29c34645894"
+  }
+}

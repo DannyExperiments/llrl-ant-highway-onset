@@ -1,0 +1,1 @@
+phase 41 regular split depth 9 read-axis choices 110010110 tied admissible 3-view choices [3, 1, 2] [65, 62, 62] [3, 15, 13] [65, 62, 62] first different prune depth 35 threshold 80 scores 82 79 mandatory paint 26 remaining 44 reverse turn bits 11001011000010011110000001000001001
