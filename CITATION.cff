@@ -1,6 +1,15 @@
 cff-version: 1.2.0
-message: Cite this repository and the literature identified in the manuscript.
-title: Three exact onset minima for the LLRL ant
-authors:
-  - name: DannyExperiments
+message: "For this private review version, cite the repository commit you examined."
 type: software
+title: "Three exact onset minima for the LLRL ant"
+authors:
+  - name: "DannyExperiments"
+repository-code: "https://github.com/DannyExperiments/llrl-ant-highway-onset"
+keywords:
+  - "generalized Langton ant"
+  - "LLRL rule"
+  - "period-384 highway"
+  - "finite-support seeds"
+  - "minimum onset"
+  - "exhaustive search"
+  - "pattern database"

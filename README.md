@@ -1,30 +1,19 @@
 # Three exact onset minima for the LLRL ant
 
-[![Verify](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/verify.yml/badge.svg)](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/verify.yml)
-[![Build manuscript](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/pdf.yml)
+[![Repository verification](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/verify.yml) [![Small-row replay](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/replay.yml) [![PDF build](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/llrl-ant-highway-onset/actions/workflows/pdf.yml)
 
-The four-colour LLRL ant can enter its blank-start period-384 highway after **79 updates with nine painted cells, 35 with ten, and eight with eleven**. Each is a global minimum, with one initial configuration at its budget, fixing the ant at the origin facing north and identifying boards that differ only on never-read sites. These are computer-assisted results for three rows of the [V3R1T4S benchmark](https://github.com/elder-plinius/V3R1T4S/blob/main/known-unknowns/graphs-games-automata/llrl-ant-minimal-seed.md). The full table remains open at budgets seven and eight.
+How soon can a four-colour LLRL ant enter the blank ant’s period-384 highway? With at most **9, 10 and 11 painted cells**, the earliest possible entries are **79, 35 and 8 updates**, respectively. Each minimum is attained by a unique seed when the ant starts at the origin facing north. Budgets seven and eight remain open. [Original benchmark](https://github.com/elder-plinius/V3R1T4S/blob/main/known-unknowns/graphs-games-automata/llrl-ant-minimal-seed.md)
 
-| Initial nonzero budget | Earliest update count | Distinct minimisers |
-|---:|---:|---:|
-| 9 | 79 | 1 |
-| 10 | 35 | 1 |
-| 11 | 8 | 1 |
+[Read the paper (PDF)](paper/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Bibliography](paper/references.bib) · [Mathematical review](audits/DIRECTOR_REVIEW.md) · [Literature review](audits/LITERATURE.md)
 
-![Animated 11-cell trace, which enters its certified highway after update eight](visualization/highway.gif)
+A translation certificate proves that each witness stays on the highway indefinitely. To exclude earlier entry, the searches start from each possible highway phase and trace the allowed read colours back to the initial board. Both nine-cell implementations check every phase. Earlier public simulator data yield the ten- and eleven-cell witnesses by deletion. The optimality and uniqueness claims require the exhaustive searches.
 
-The rotating space-time view traces the nine-cell witness from its initial paint through update 79 and the first 48 highway steps.
+## Following a seed into the highway
 
-![Nine-cell trajectory in lattice and time coordinates](visualization/spacetime.gif)
+![Rotating nine-cell trajectory with the initial paint on the floor and update count on the vertical axis](visualization/spacetime.gif)
 
-Open the [single-file offline explorer](visualization/explorer.html) to step each seed and see its initial cells, heading and time of entry. The [static seed diagram](visualization/seeds.png) shows the three fixed-frame boards.
+On the eleven-cell seed, the first two reads are blank. The ant turns west at the origin, then south at the next cell. At update eight it begins the periodic read-colour sequence. [Eleven-cell animation](visualization/highway.gif) · [Seed coordinates and proof](proof/PROOF.md) · [Download the offline explorer](visualization/ant-explorer.zip) · [Illustrated guide](visualization/README.md)
 
-The ant turns right on colour 2 and left on colours 0, 1 and 3. Each update increments the cell modulo four and advances the ant a single step. The eleven-cell seed starts on a blank cell. Its first update paints the origin and steps west. Its second paints the western neighbour and steps south. The highway condition concerns the full sequence of read colours, so the sequence of arrows alone cannot certify it.
+[Reproduce the checks](REPRODUCIBILITY.md) · [Claims and evidence](CLAIMS_EVIDENCE_MATRIX.md) · [Scope](CLAIM_SCOPE_AND_LIMITATIONS.md) · [Citation](CITATION.cff)
 
-To prove the lower bounds, enumerate every possible transient whose endpoint matches one of the 384 phases. Each phase gives exact first-read colour constraints across the infinite swept rays. One implementation grows transient prefixes; the reverse implementation starts at the rays and moves backwards. The nine-cell search uses two independent reverse implementations with numerically validated rectangle bounds. The match at each budget is a single explicit seed; a translation certificate establishes its exact first onset independently.
-
-- [Full proof](proof/PROOF.md) and [paper PDF](paper/manuscript.pdf)
-- [Fast checks and exact replay](REPRODUCIBILITY.md)
-- [Scope and literature audit](audits/LITERATURE.md)
-
-The period-384 highway was published by Gajardo, Lutfalla and Rao. Both the ten- and eleven-cell witnesses can be recovered by deleting cells from Lutfalla’s archived simulator phases. The new assertions are the global optima and unique minimisers. The prior six-cell result is 139 updates in draft PR 924. [Original paper](https://arxiv.org/abs/2409.10124) · [Simulator archive](https://zenodo.org/records/15034623) · [Prior six-cell result](https://github.com/elder-plinius/V3R1T4S/pull/924)
+Internally reviewed, not peer reviewed.

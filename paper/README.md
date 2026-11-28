@@ -1,9 +1,11 @@
-# Manuscript
+# Build the manuscript
 
-[Read the paper PDF](manuscript.pdf). The typeset source of the mathematical text is [PROOF.md](../proof/PROOF.md). The [PDF build source](../scripts/build_assets.py) lays out the proof and adds the bibliography and review scope. Regenerate the authorless deterministic PDF and GIF from the repository root with Pillow and ReportLab available.
+The checked-in [paper PDF](manuscript.pdf) is typeset from the [AMS article source](manuscript.tex) and [bibliography](references.bib). From a clean copy of this directory with TeX Live and BibTeX installed, run
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_assets.py
+latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript.tex
 ```
 
-The [LaTeX companion](manuscript.tex) contains the complete proof outline and scoped bibliography. The pinned manuscript workflow checks a clean PDF build with `latexmk -pdf manuscript.tex` from this directory. The checked-in PDF is produced by the documented Python build.
+An offline Tectonic installation with a compatible TeX bundle can also build the paper and process the bibliography in one pass. Check the final log for undefined references, missing citations and overfull boxes. The repository's PDF workflow runs a clean LaTeX build.
+
+The animation of the eleven-cell seed can be regenerated separately from the repository root with Pillow and `PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_assets.py`.

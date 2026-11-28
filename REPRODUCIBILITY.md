@@ -15,6 +15,8 @@ The nine-cell jobs generate one or two 976,562,500-byte rectangle tables. Allow 
 
 Certificate and small-row jobs are defined in the push and pull-request workflow. The complete nine-cell jobs run separately with the above commands. Both compiled nine-cell searches completed from separate clean working copies during the director review. The resulting phase coverage, totals and references are in [the local replay record](audits/LOCAL_REPLAY.md).
 
-The PDF and animated trace are generated with `PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_assets.py` using ReportLab and Pillow. The proof source is `proof/PROOF.md`. The explorer works without a package install or internet connection.
+Compile the paper from [the LaTeX source](paper/manuscript.tex) and [bibliography](paper/references.bib) as described in the paper directory. Rebuild the eleven-cell animation with `PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_assets.py` and Pillow. The explorer runs offline.
 
 Generate the rotating lattice/time plot with Pillow and `python3 visualization/render_spacetime.py`.
+
+From a clean checkout, run `python3 scripts/verify_repository.py` to check the full tracked inventory and hashes, then `python3 scripts/check_presentation.py` to check the manuscript receipt, document links and offline guide.
